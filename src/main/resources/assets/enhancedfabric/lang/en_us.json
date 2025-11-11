@@ -1,0 +1,37 @@
+{
+  "enhancedfabric.name": "Enhanced Fabric Plugin",
+  "enhancedfabric.description": "A comprehensive, configurable plugin with LuckPerms integration",
+
+  "enhancedfabric.command.reload": "Configuration reloaded successfully!",
+  "enhancedfabric.command.nopermission": "You don't have permission to use this command!",
+
+  "enhancedfabric.teleport.home.set": "Home '%s' set successfully!",
+  "enhancedfabric.teleport.home.teleport": "Teleported to home '%s'!",
+  "enhancedfabric.teleport.home.delete": "Home '%s' deleted!",
+  "enhancedfabric.teleport.home.notfound": "Home not found!",
+  "enhancedfabric.teleport.home.maxreached": "Maximum number of homes reached!",
+  "enhancedfabric.teleport.spawn": "Teleported to spawn!",
+  "enhancedfabric.teleport.back": "Teleported to previous location!",
+  "enhancedfabric.teleport.cooldown": "You must wait %s seconds before teleporting again!",
+
+  "enhancedfabric.economy.balance": "Your balance: %s",
+  "enhancedfabric.economy.balance.other": "%s's balance: %s",
+  "enhancedfabric.economy.pay.sent": "You sent %s to %s",
+  "enhancedfabric.economy.pay.received": "You received %s from %s",
+  "enhancedfabric.economy.pay.insufficient": "Insufficient funds!",
+  "enhancedfabric.economy.pay.self": "You cannot pay yourself!",
+
+  "enhancedfabric.chat.spam": "You are sending messages too quickly!",
+  "enhancedfabric.chat.swear": "Your message contains inappropriate language!",
+  "enhancedfabric.chat.muted": "You are muted!",
+
+  "enhancedfabric.moderation.kick": "Kicked %s from the server",
+  "enhancedfabric.moderation.ban": "Banned %s from the server",
+  "enhancedfabric.moderation.mute": "Muted %s",
+  "enhancedfabric.moderation.unmute": "Unmuted %s",
+
+  "enhancedfabric.utility.heal": "You have been healed!",
+  "enhancedfabric.utility.heal.other": "Healed %s",
+  "enhancedfabric.utility.feed": "You have been fed!",
+  "enhancedfabric.utility.feed.other": "Fed %s"
+}
