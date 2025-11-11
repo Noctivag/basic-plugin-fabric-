@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# macOS
+.DS_Store
+
+# Minecraft
+run/
+logs/
+crash-reports/
+
+# Config (keep template)
+config/
+!config/*.example
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Other
+*.log
+*.jar
+!gradle-wrapper.jar
