@@ -67,6 +67,11 @@ public class CommandRegistry {
             if (config.moderation.enabled) {
                 registerModerationCommands(dispatcher, mod, config);
             }
+
+            // GUI Menu commands
+            if (config.guiMenu.enabled) {
+                registerMenuCommands(dispatcher, mod, config);
+            }
         });
     }
 
@@ -419,5 +424,63 @@ public class CommandRegistry {
                     )
             );
         }
+    }
+
+    private static void registerMenuCommands(var dispatcher, EnhancedFabricMod mod, ModConfig config) {
+        // /menu [menuId]
+        dispatcher.register(literal("menu")
+                .requires(source -> source.isExecutedByPlayer())
+                .executes(context -> {
+                    ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
+                    // Open default main menu
+                    if (mod.getMenuManager() != null) {
+                        mod.getMenuManager().openMenu(player, "main");
+                        return 1;
+                    }
+                    return 0;
+                })
+                .then(argument("menuId", StringArgumentType.word())
+                        .suggests((context, builder) -> {
+                            if (mod.getMenuManager() != null) {
+                                return CommandSource.suggestMatching(
+                                        mod.getMenuManager().getMenus().keySet(),
+                                        builder
+                                );
+                            }
+                            return builder.buildFuture();
+                        })
+                        .executes(context -> {
+                            ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
+                            String menuId = StringArgumentType.getString(context, "menuId");
+
+                            if (mod.getMenuManager() != null) {
+                                mod.getMenuManager().openMenu(player, menuId);
+                                return 1;
+                            }
+                            return 0;
+                        })
+                )
+        );
+
+        // /menureload - Reload menu configurations
+        dispatcher.register(literal("menureload")
+                .requires(source -> {
+                    if (source.getEntity() instanceof ServerPlayerEntity player) {
+                        return PermissionUtil.hasPermission(player, "enhancedfabric.admin.menureload");
+                    }
+                    return source.hasPermissionLevel(4);
+                })
+                .executes(context -> {
+                    if (mod.getMenuManager() != null) {
+                        mod.getMenuManager().reloadMenus();
+                        context.getSource().sendFeedback(
+                                () -> TextUtil.colorize("&aMenu configurations reloaded successfully!"),
+                                true
+                        );
+                        return 1;
+                    }
+                    return 0;
+                })
+        );
     }
 }
