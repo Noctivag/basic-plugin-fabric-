@@ -6,6 +6,8 @@ import com.enhanced.fabric.config.ConfigManager;
 import com.enhanced.fabric.database.DatabaseManager;
 import com.enhanced.fabric.economy.EconomyManager;
 import com.enhanced.fabric.events.PlayerEventHandler;
+import com.enhanced.fabric.gui.MenuManager;
+import com.enhanced.fabric.gui.MenuClickHandler;
 import com.enhanced.fabric.teleport.TeleportManager;
 import com.enhanced.fabric.util.PermissionUtil;
 import net.fabricmc.api.ModInitializer;
@@ -26,6 +28,7 @@ public class EnhancedFabricMod implements ModInitializer {
     private TeleportManager teleportManager;
     private EconomyManager economyManager;
     private ChatManager chatManager;
+    private MenuManager menuManager;
 
     @Override
     public void onInitialize() {
@@ -97,6 +100,12 @@ public class EnhancedFabricMod implements ModInitializer {
             LOGGER.info("Initializing Chat Manager...");
             chatManager = new ChatManager(configManager);
         }
+
+        // GUI Menu Manager
+        if (configManager.getConfig().guiMenu.enabled) {
+            LOGGER.info("Initializing GUI Menu Manager...");
+            menuManager = new MenuManager(this);
+        }
     }
 
     private void registerEvents() {
@@ -104,6 +113,10 @@ public class EnhancedFabricMod implements ModInitializer {
 
         if (configManager.getConfig().playerEvents.enabled) {
             PlayerEventHandler.register(this);
+        }
+
+        if (configManager.getConfig().guiMenu.enabled) {
+            MenuClickHandler.register(this);
         }
     }
 
@@ -124,6 +137,7 @@ public class EnhancedFabricMod implements ModInitializer {
         if (config.utility.enabled) LOGGER.info("  - Utility Commands");
         if (config.luckPerms.enabled) LOGGER.info("  - LuckPerms Integration");
         if (config.database.enabled) LOGGER.info("  - Database Persistence");
+        if (config.guiMenu.enabled) LOGGER.info("  - GUI Menu System");
     }
 
     public void shutdown() {
@@ -159,5 +173,9 @@ public class EnhancedFabricMod implements ModInitializer {
 
     public ChatManager getChatManager() {
         return chatManager;
+    }
+
+    public MenuManager getMenuManager() {
+        return menuManager;
     }
 }

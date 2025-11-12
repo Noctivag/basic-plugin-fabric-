@@ -57,6 +57,16 @@ A comprehensive, professional-grade Fabric Minecraft plugin with extensive featu
 - **God mode** - Invincibility (planned)
 - **Fly** - Enable flight (planned)
 
+### 🎨 GUI Menu System (Deluxe Menus Style)
+- **Customizable GUI menus** - JSON-based configuration
+- **Velocity server switcher** - Switch between proxy servers seamlessly
+- **Command execution** - Player and console commands from menu items
+- **Menu navigation** - Link menus together for complex interfaces
+- **Rich customization** - Full control over items, lore, enchantments
+- **Permission support** - Control menu and item visibility
+- **Hot reload** - Update menus without server restart
+- **Multiple click types** - Left, right, and middle click actions
+
 ### 🔐 LuckPerms Integration
 - **Full permission support** - All commands use permissions
 - **Prefix/Suffix display** - Show ranks in chat
@@ -89,7 +99,34 @@ A comprehensive, professional-grade Fabric Minecraft plugin with extensive featu
 
 ## 🔧 Configuration
 
-The plugin creates `config/enhanced-fabric.json` on first run. Every feature can be individually configured and toggled. See the configuration file for complete options.
+The plugin creates `config/enhancedfabric/config.json` on first run. Every feature can be individually configured and toggled. See the configuration file for complete options.
+
+### GUI Menu System
+
+For detailed information about creating and customizing GUI menus, see [GUI_MENU_SYSTEM.md](GUI_MENU_SYSTEM.md).
+
+Quick example menu configuration:
+```json
+{
+  "name": "main",
+  "title": "&6&lMain Menu",
+  "size": 27,
+  "items": [
+    {
+      "slot": 13,
+      "material": "COMPASS",
+      "displayName": "&b&lServer Selector",
+      "lore": ["&7Click to switch servers"],
+      "leftClickActions": [
+        {
+          "type": "SERVER",
+          "action": "survival"
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## 📜 Commands
 
@@ -113,6 +150,10 @@ The plugin creates `config/enhanced-fabric.json` on first run. Every feature can
 ### Utility
 - `/heal [player]` - Restore health
 - `/feed [player]` - Restore hunger
+
+### GUI Menus
+- `/menu [menuId]` - Open a GUI menu
+- `/menureload` - Reload menu configurations
 
 ### Moderation
 - `/kick <player> [reason]` - Kick a player
@@ -223,11 +264,12 @@ MIT License - See LICENSE file for details
 3. ✅ **Professional Architecture** - Clean, maintainable, well-documented code
 4. ✅ **Persistent Data** - SQLite and MySQL support for data storage
 5. ✅ **Performance Optimized** - Caching, async operations, batch processing
-6. ✅ **Comprehensive Features** - Teleports, economy, chat, moderation, and more
+6. ✅ **Comprehensive Features** - Teleports, economy, chat, moderation, GUI menus, and more
 7. ✅ **Fallback Systems** - Works with or without optional dependencies
 8. ✅ **Hot Reload** - Configuration changes without server restart
 9. ✅ **Multi-world Support** - Works across all dimensions
-10. ✅ **Extensive Documentation** - Clear setup and usage guides
+10. ✅ **GUI Menu System** - Deluxe Menus style with Velocity server switching
+11. ✅ **Extensive Documentation** - Clear setup and usage guides
 
 ---
 
